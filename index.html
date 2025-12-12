@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumpleaños de Ana 2026</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e9 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            position: relative;
+            padding: 40px 30px;
+            border-radius: 30px;
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* CONTADOR FIESTA (Fondo blanco, título rosa, números blancos) */
+        .container.fiesta {
+            background: linear-gradient(135deg, #ffffff 0%, #fffafc 100%);
+            border: 3px solid #ff69b4;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3),
+                        inset 0 0 30px rgba(255, 192, 203, 0.08);
+        }
+
+        .container.fiesta h1 {
+            font-size: 55px;
+            margin-bottom: 35px;
+            font-weight: bold;
+            color: #ff1493;
+            text-shadow: 
+                0 0 10px #ff69b4,
+                0 0 20px #ff69b4,
+                0 0 30px #ff1493;
+            animation: glow-pink 2s ease-in-out infinite;
+        }
+
+        .container.fiesta .time-box {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            box-shadow: 
+                0 5px 20px rgba(255, 105, 180, 0.4),
+                inset 0 0 15px rgba(255, 255, 255, 0.15);
+            border: 2px solid #ff69b4;
+        }
+
+        .container.fiesta .time-box::before {
+            background: linear-gradient(45deg, #ff1493, #ff69b4, #ffb6c1, #ff1493);
+        }
+
+        .container.fiesta .number {
+            color: #ffffff;
+            text-shadow: 
+                0 0 8px #ffffff,
+                0 0 15px #ffe4e9;
+        }
+
+        .container.fiesta .label {
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+        }
+
+        /* CONTADOR CUMPLEAÑOS REAL (Fondo rosa, título blanco, números rosa) */
+        .container.real {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            border: 3px solid #ffffff;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.4),
+                        inset 0 0 30px rgba(255, 255, 255, 0.15);
+        }
+
+        .container.real h1 {
+            font-size: 55px;
+            margin-bottom: 35px;
+            font-weight: bold;
+            color: #ffffff;
+            text-shadow: 
+                0 0 10px #ffffff,
+                0 0 20px #ffffff,
+                0 0 30px #ffe4e9;
+            animation: glow-white 2s ease-in-out infinite;
+        }
+
+        .container.real .time-box {
+            background: linear-gradient(135deg, #ffffff 0%, #fff5f8 100%);
+            box-shadow: 
+                0 5px 20px rgba(255, 255, 255, 0.5),
+                inset 0 0 15px rgba(255, 192, 203, 0.15);
+            border: 2px solid #ffe4e9;
+        }
+
+        .container.real .time-box::before {
+            background: linear-gradient(45deg, #ffffff, #ffe4e9, #ffffff);
+        }
+
+        .container.real .number {
+            color: #ff1493;
+            text-shadow: 
+                0 0 8px #ff69b4,
+                0 0 15px #ff1493;
+        }
+
+        .container.real .label {
+            color: #ff1493;
+            text-shadow: 0 0 8px rgba(255, 105, 180, 0.6);
+        }
+
+        @keyframes glow-pink {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px #ff69b4,
+                    0 0 20px #ff69b4,
+                    0 0 30px #ff1493;
+            }
+            50% {
+                text-shadow: 
+                    0 0 15px #ff69b4,
+                    0 0 25px #ff69b4,
+                    0 0 35px #ff1493,
+                    0 0 45px #ff1493;
+            }
+        }
+
+        @keyframes glow-white {
+            0%, 100% {
+                text-shadow: 
+                    0 0 10px #ffffff,
+                    0 0 20px #ffffff,
+                    0 0 30px #ffe4e9;
+            }
+            50% {
+                text-shadow: 
+                    0 0 15px #ffffff,
+                    0 0 25px #ffffff,
+                    0 0 35px #ffe4e9,
+                    0 0 45px #ffe4e9;
+            }
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            padding: 25px 20px;
+            border-radius: 20px;
+            min-width: 140px;
+            background-clip: padding-box;
+            position: relative;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .time-box::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 20px;
+            z-index: -1;
+            background-size: 300% 300%;
+            animation: gradient-border 3s linear infinite;
+        }
+
+        @keyframes gradient-border {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .number {
+            font-size: 55px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .label {
+            font-size: 16px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .message {
+            margin-top: 30px;
+            font-size: 28px;
+            font-weight: bold;
+            animation: blink 1.5s ease-in-out infinite;
+            line-height: 1.5;
+            padding: 0 15px;
+        }
+
+        .container.fiesta .message {
+            color: #ff1493;
+            text-shadow: 0 0 15px #ff69b4;
+        }
+
+        .container.real .message {
+            color: #ffffff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        /* OPTIMIZACIÓN MÓVIL */
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 30px 20px;
+                margin-bottom: 25px;
+            }
+
+            .container h1 {
+                font-size: 36px !important;
+                margin-bottom: 25px;
+                line-height: 1.2;
+            }
+
+            .countdown {
+                gap: 15px;
+            }
+
+            .time-box {
+                min-width: 75px;
+                padding: 18px 12px;
+            }
+
+            .number {
+                font-size: 36px;
+            }
+
+            .label {
+                font-size: 11px;
+            }
+
+            .message {
+                font-size: 20px;
+                margin-top: 25px;
+            }
+        }
+
+        /* MÓVILES PEQUEÑOS */
+        @media (max-width: 480px) {
+            .container h1 {
+                font-size: 28px !important;
+            }
+
+            .countdown {
+                gap: 10px;
+            }
+
+            .time-box {
+                min-width: 70px;
+                padding: 15px 10px;
+            }
+
+            .number {
+                font-size: 32px;
+            }
+
+            .label {
+                font-size: 10px;
+            }
+
+            .message {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- CONTADOR FIESTA (10 ene, 15:00) -->
+    <div class="container fiesta">
+        <h1>FIESTA DE CUMPLEAÑOS DE ANA</h1>
+        <div class="countdown" id="countdown-fiesta">
+            <div class="time-box">
+                <span class="number" id="days-f">00</span>
+                <span class="label">Días</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="hours-f">00</span>
+                <span class="label">Horas</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="minutes-f">00</span>
+                <span class="label">Minutos</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="seconds-f">00</span>
+                <span class="label">Segundos</span>
+            </div>
+        </div>
+        <div class="message" id="message-fiesta"></div>
+    </div>
+
+    <!-- CONTADOR CUMPLEAÑOS REAL (14 ene, 00:00) -->
+    <div class="container real">
+        <h1>CUMPLEAÑOS REAL DE ANA</h1>
+        <div class="countdown" id="countdown-real">
+            <div class="time-box">
+                <span class="number" id="days-r">00</span>
+                <span class="label">Días</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="hours-r">00</span>
+                <span class="label">Horas</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="minutes-r">00</span>
+                <span class="label">Minutos</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="seconds-r">00</span>
+                <span class="label">Segundos</span>
+            </div>
+        </div>
+        <div class="message" id="message-real"></div>
+    </div>
+
+    <script>
+        const fiestaDate = new Date('January 10, 2026 15:00:00').getTime();
+        const realDate = new Date('January 14, 2026 00:00:00').getTime();
+
+        let confettiFiestaInterval = null;
+        let confettiRealInterval = null;
+
+        function launchConfettiPinkContinuous() {
+            if (confettiFiestaInterval) return;
+            
+            confettiFiestaInterval = setInterval(() => {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.6 },
+                    colors: ['#ff69b4', '#ff1493', '#ffb6c1', '#ff85c1', '#ffc0cb']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.6 },
+                    colors: ['#ff69b4', '#ff1493', '#ffb6c1', '#ff85c1', '#ffc0cb']
+                });
+            }, 400);
+        }
+
+        function launchConfettiWhiteContinuous() {
+            if (confettiRealInterval) return;
+            
+            confettiRealInterval = setInterval(() => {
+                confetti({
+                    particleCount: 5,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0, y: 0.6 },
+                    colors: ['#ffffff', '#ffe4e9', '#fff5f8', '#ffebf0']
+                });
+                confetti({
+                    particleCount: 5,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1, y: 0.6 },
+                    colors: ['#ffffff', '#ffe4e9', '#fff5f8', '#ffebf0']
+                });
+            }, 400);
+        }
+
+        function updateFiesta() {
+            const now = new Date().getTime();
+            const distance = fiestaDate - now;
+
+            if (distance < 0) {
+                document.getElementById('countdown-fiesta').style.display = 'none';
+                document.getElementById('message-fiesta').innerHTML = '🎉 ¡YA ES HORA DE LA FIESTA!<br>¡NO SE TE OLVIDE TRAER REGALO!!! :3 🎁';
+                launchConfettiPinkContinuous();
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days-f').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours-f').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes-f').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds-f').textContent = String(seconds).padStart(2, '0');
+        }
+
+        function updateReal() {
+            const now = new Date().getTime();
+            const distance = realDate - now;
+
+            if (distance < 0) {
+                document.getElementById('countdown-real').style.display = 'none';
+                document.getElementById('message-real').innerHTML = '🎂✨ ¡FELIZ CUMPLEAÑOS 19 ANA!!! 🎉<br>¡ESPERO LA PASES BIEN! 💕🎈';
+                launchConfettiWhiteContinuous();
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days-r').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours-r').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes-r').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds-r').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateFiesta();
+        updateReal();
+        
+        setInterval(updateFiesta, 1000);
+        setInterval(updateReal, 1000);
+    </script>
+</body>
+</html>
